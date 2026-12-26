@@ -3,3 +3,4 @@ node_modules
 .DS_Store
 .eslintcache
 .pnpm-store
+.zed/tasks.json

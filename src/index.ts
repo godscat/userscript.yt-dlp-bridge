@@ -1,8 +1,15 @@
-import { createCounter } from './counter'
-import './style.scss'
+import { BridgeApp } from './app'
+import styles from './style.scss?inline'
 
-await new Promise(resolve => setTimeout(resolve, 1))
+function isTopFrame(): boolean {
+  try {
+    return window.top === window
+  } catch {
+    return false
+  }
+}
 
-if (document.body) {
-  document.body.append(createCounter())
+if (isTopFrame()) {
+  GM_addStyle(styles)
+  new BridgeApp().start()
 }

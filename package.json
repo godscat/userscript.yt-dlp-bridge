@@ -1,10 +1,11 @@
 {
-  "name": "vite-userscript-template",
+  "name": "userscript.yt-dlp-bridge",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@11.25.0",
-  "description": "Ship a userscript like a Vite app — local HMR and a single .user.js for Tampermonkey, Greasemonkey and Violentmonkey.",
+  "description": "把当前网页的视频发送给本机 yt-dlp HTTP 接收端",
+  "author": "godscat",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

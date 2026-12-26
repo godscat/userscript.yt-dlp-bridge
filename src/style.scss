@@ -1,8 +1,295 @@
-.basic-userscript {
-  border-top: 1px solid black;
+.ytb-root {
+  position: fixed;
+  z-index: 2147483000;
+  inset: 0;
+  pointer-events: none;
+  color-scheme: light;
+  line-height: 1.4;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  .ytb-hidden {
+    display: none !important;
+  }
+
+  .ytb-button {
+    display: inline-flex;
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    z-index: 1;
+    cursor: pointer;
+    margin: 0;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.32);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+    background-color: rgb(17 24 39 / 0.9);
+    padding: 0 13px;
+    height: 36px;
+    pointer-events: auto;
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1;
+    font-family: inherit;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition:
+      background-color 0.15s ease,
+      opacity 0.15s ease,
+      transform 0.1s ease;
+  }
+
+  .ytb-button:hover {
+    background-color: rgb(17 24 39 / 0.98);
+  }
+
+  .ytb-button:active {
+    transform: scale(0.97);
+  }
+
+  .ytb-button:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+
+  .ytb-button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .ytb-button-icon {
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .ytb-button-label {
+    line-height: 1;
+  }
+
+  .ytb-toast {
+    position: fixed;
+    bottom: max(70px, calc(env(safe-area-inset-bottom) + 52px));
+    left: 50%;
+    transform: translate(-50%, 8px);
+    visibility: hidden;
+    opacity: 0;
+    z-index: 2;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease,
+      visibility 0.18s ease;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
+    border-radius: 10px;
+    background-color: rgb(17 24 39 / 0.92);
+    padding: 10px 14px;
+    max-width: min(460px, calc(100vw - 32px));
+    pointer-events: none;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .ytb-toast-visible {
+    transform: translate(-50%, 0);
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .ytb-toast[data-kind='success'] {
+    background-color: rgb(6 78 59 / 0.96);
+  }
+
+  .ytb-toast[data-kind='error'] {
+    background-color: rgb(127 29 29 / 0.96);
+  }
+
+  .ytb-modal-backdrop {
+    display: flex;
+    position: fixed;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+    inset: 0;
+    background-color: rgb(0 0 0 / 0.58);
+    padding: 16px;
+    pointer-events: auto;
+  }
+
+  .ytb-modal {
+    box-shadow: 0 24px 80px rgb(0 0 0 / 0.35);
+    border: 1px solid rgb(0 0 0 / 0.08);
+    border-radius: 14px;
+    background-color: #fff;
+    padding: 20px;
+    width: min(440px, 100%);
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+    pointer-events: auto;
+    color: #111827;
+    text-align: left;
+  }
+
+  .ytb-modal-title {
+    margin: 0;
+    color: #111827;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  .ytb-modal-description {
+    margin: 8px 0 0;
+    color: #4b5563;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .ytb-pair-form {
+    margin: 0;
+  }
+
+  .ytb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .ytb-label-text {
+    color: #374151;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .ytb-input {
+    display: block;
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.04);
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #fff;
+    padding: 9px 10px;
+    width: 100%;
+    color: #111827;
+    font-size: 13px;
+    line-height: 1.4;
+    font-family: inherit;
+  }
+
+  .ytb-input:focus {
+    outline: 2px solid rgb(37 99 235 / 0.3);
+    outline-offset: 1px;
+    border-color: #2563eb;
+  }
+
+  .ytb-input:disabled {
+    cursor: not-allowed;
+    background-color: #f3f4f6;
+    color: #6b7280;
+  }
+
+  .ytb-hint {
+    margin: 8px 0 0;
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .ytb-form-error {
+    margin: 10px 0 0;
+    border-radius: 8px;
+    background-color: #fef2f2;
+    padding: 8px 10px;
+    color: #b91c1c;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .ytb-form-error:empty {
+    display: none;
+  }
+
+  .ytb-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .ytb-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0 14px;
+    min-width: 72px;
+    height: 34px;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1;
+    font-family: inherit;
+  }
+
+  .ytb-btn:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+
+  .ytb-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .ytb-btn-primary {
+    border-color: #111827;
+    background-color: #111827;
+    color: #fff;
+  }
+
+  .ytb-btn-primary:hover:not(:disabled) {
+    background-color: #1f2937;
+  }
+
+  .ytb-btn-secondary {
+    border-color: #d1d5db;
+    background-color: #fff;
+    color: #374151;
+  }
+
+  .ytb-btn-secondary:hover:not(:disabled) {
+    background-color: #f9fafb;
+  }
 }
 
-.actions {
-  display: flex;
-  gap: 8px;
+@media (prefers-reduced-motion: reduce) {
+  .ytb-root * {
+    transition: none !important;
+  }
 }
