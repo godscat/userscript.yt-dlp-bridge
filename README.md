@@ -24,6 +24,7 @@
 2. 安装本脚本：
    - 开发：`pnpm install && pnpm build`，在 ScriptCat 中安装 `dist/yt-dlp-bridge.user.js`。
    - 本地调试：`pnpm dev` 后按终端提示安装开发版脚本。
+   - 发布版本：从 GitHub Releases 下载 `yt-dlp-bridge.user.js` 安装。
 3. 打开任意带可见视频的页面，点击右下角的 `yt-dlp` 按钮。首次使用会打开配对弹窗，输入接收端显示的一次性配对码。
 4. 配对成功后点击按钮即可提交。页面会显示接收端返回的消息。
 
@@ -72,6 +73,18 @@ src/
 ```
 
 抖音检测目前依赖页面结构；如果抖音改版，最可能需要调整的是 `src/douyin.ts` 里的 `data-e2e` 选择器和 `data-e2e-vid` 属性。
+
+## 发布
+
+GitHub Release 由 `.github/workflows/release.yml` 在推送 `v*` tag 时自动创建。`package.json` 的 `version` 必须与 tag 一致（例如 tag `v0.1.0` 对应 `0.1.0`）。
+
+```bash
+# 修改 package.json 中的 version 并提交后
+git tag v0.1.0
+git push origin master v0.1.0
+```
+
+工作流会依次执行 `pnpm type-check`、`pnpm lint`、`pnpm build`，然后创建 Release 并上传 `dist/yt-dlp-bridge.user.js`。tag 与 `package.json` 版本不一致时工作流会失败。
 
 ## 已知限制
 
