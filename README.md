@@ -2,7 +2,7 @@
 
 把当前网页的视频地址发送给本机 yt-dlp 接收端的用户脚本（ScriptCat / Tampermonkey 风格）。
 
-本仓库**只包含浏览器发送端**。接收端在 Windows 上运行，负责站点配置、Cookie 文件优先级、文件名模板、yt-dlp 参数和 yt-dlp 版本选择。发送端不持有站点级配置。
+本仓库**只包含浏览器发送端**。配套接收端在 [godscat/yt-dlp-bridge-receiver](https://github.com/godscat/yt-dlp-bridge-receiver) 中实现，在 Windows 上运行，负责站点配置、Cookie 文件优先级、文件名模板、yt-dlp 参数和 yt-dlp 版本选择。发送端不持有站点级配置。
 
 ## 功能
 
@@ -16,11 +16,11 @@
 
 ## 当前状态
 
-发送端已实现。接收端不在本仓库内，需要实现 [`docs/bridge-protocol.md`](docs/bridge-protocol.md) 描述的接口。
+发送端已实现；配套接收端在 [godscat/yt-dlp-bridge-receiver](https://github.com/godscat/yt-dlp-bridge-receiver) 中实现，两者通过 [`docs/bridge-protocol.md`](docs/bridge-protocol.md) 描述的 HTTP 协议通信。按下方“发布”章节推送 tag 后，可从 GitHub Releases 下载 `yt-dlp-bridge.user.js`。
 
 ## 使用
 
-1. 在 Windows 上启动接收端。默认地址为 `http://127.0.0.1:17826`，接收端需要显示一次性配对码。
+1. 在 Windows 上安装并启动配套接收端 [yt-dlp-bridge-receiver](https://github.com/godscat/yt-dlp-bridge-receiver)（安装与启动见其 README）。默认地址为 `http://127.0.0.1:17826`，接收端需要显示一次性配对码。
 2. 安装本脚本：
    - 开发：`pnpm install && pnpm build`，在 ScriptCat 中安装 `dist/yt-dlp-bridge.user.js`。
    - 本地调试：`pnpm dev` 后按终端提示安装开发版脚本。
@@ -91,8 +91,8 @@ git push origin master v0.1.0
 - 只检测主文档中可见的 `<video>`，不处理 iframe 内的视频；视频尺寸需至少 160×90。
 - 按钮跟随页面检测，不跟随播放器位置；全屏播放器如果是 `<video>` 本身，按钮可能不可见。
 - 抖音推荐流解析失败时会提示打开详情页，不会把 `/?recommend=1` 错误地提交给 yt-dlp。
-- 接收端尚未实现，当前不能仅凭本仓库完成实际下载。
-- 尚未配置自动更新 URL；发布部署方式确定后再在 `vite.config.ts` 中开启。
+- 实际下载需要同时运行配套接收端 [yt-dlp-bridge-receiver](https://github.com/godscat/yt-dlp-bridge-receiver)。
+- 尚未配置自动更新 URL（`vite.config.ts` 中 `autoMetaUrls: false`）；更新脚本需手动从 GitHub Releases 下载。
 
 ## 致谢
 
